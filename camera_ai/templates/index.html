@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera AI — интеллектуальный анализ камер</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h2>Camera AI</h2>
+                <span>INTELLIGENCE PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="menu-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+
+        <nav>
+            <button class="nav-item active" data-page="overview">
+                ◫ <span>Обзор</span>
+            </button>
+            <button class="nav-item" data-page="catalog">
+                ▤ <span>Каталог камер</span>
+            </button>
+            <button class="nav-item" data-page="prediction">
+                ⌁ <span>Прогнозирование</span>
+            </button>
+            <button class="nav-item" data-page="assistant">
+                ✳ <span>ИИ-помощник</span>
+            </button>
+            <button class="nav-item" data-page="about">
+                ⓘ <span>О системе</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <div>
+                <strong>Система активна</strong>
+                <span>Локальная модель подключена</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">CAMERA AI /</span>
+                <span id="current-section">Обзор</span>
+            </div>
+
+            <div class="topbar-right">
+                <span class="model-badge">RANDOM FOREST</span>
+                <div class="avatar">AI</div>
+            </div>
+        </header>
+
+        <!-- ОБЗОР -->
+
+        <section class="page active" id="overview">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">INTELLIGENT CAMERA ANALYSIS</div>
+                    <h1>Центр анализа камер</h1>
+                    <p>
+                        Исследуйте характеристики фотоаппаратов и оценивайте
+                        их ценовые категории с помощью машинного обучения.
+                    </p>
+                </div>
+
+                <button class="primary-button"
+                        onclick="showPage('prediction')">
+                    Создать прогноз →
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>КАМЕР В БАЗЕ</span>
+                    <strong id="total-cameras">—</strong>
+                    <small>Объём исходного датасета</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>ПРИЗНАКОВ</span>
+                    <strong id="total-features">—</strong>
+                    <small>Параметры для анализа</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>ЦЕНОВЫХ КЛАССОВ</span>
+                    <strong id="total-classes">—</strong>
+                    <small>Результаты классификации</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>СРЕДНЯЯ ЦЕНА</span>
+                    <strong id="average-price">—</strong>
+                    <small>По исходному датасету</small>
+                </div>
+
+            </div>
+
+            <div class="content-grid">
+
+                <div class="panel welcome-panel">
+                    <div class="eyebrow">MACHINE LEARNING</div>
+
+                    <h2>
+                        От характеристик<br>
+                        к интеллектуальному прогнозу
+                    </h2>
+
+                    <p>
+                        Camera AI использует обученную модель Random Forest
+                        для анализа технических параметров камеры и
+                        определения её ценовой категории.
+                    </p>
+
+                    <button class="text-button"
+                            onclick="showPage('catalog')">
+                        Открыть каталог →
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">QUICK ACCESS</span>
+                            <h3>Возможности платформы</h3>
+                        </div>
+                    </div>
+
+                    <div class="feature-row">
+                        <span class="feature-icon">⌕</span>
+                        <div>
+                            <strong>Поиск камер</strong>
+                            <small>Исследование базы фотоаппаратов</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-row">
+                        <span class="feature-icon">⌁</span>
+                        <div>
+                            <strong>Прогнозирование</strong>
+                            <small>Классификация и вероятности</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-row">
+                        <span class="feature-icon">✳</span>
+                        <div>
+                            <strong>ИИ-помощник</strong>
+                            <small>Ответы на вопросы о данных</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-row">
+                        <span class="feature-icon">ⓘ</span>
+                        <div>
+                            <strong>О системе</strong>
+                            <small>Как работает Camera AI</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">DATABASE</span>
+                        <h3>Камеры из набора данных</h3>
+                    </div>
+
+                    <button class="text-button"
+                            onclick="showPage('catalog')">
+                        Весь каталог →
+                    </button>
+                </div>
+
+                <div id="recent-cameras" class="camera-list"></div>
+            </div>
+
+        </section>
+
+        <!-- КАТАЛОГ -->
+
+        <section class="page" id="catalog">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">CAMERA DATABASE</div>
+                    <h1>Каталог камер</h1>
+                    <p>
+                        Поиск фотоаппаратов в исходном наборе данных.
+                        Выберите модель, чтобы посмотреть её характеристики.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <input
+                    id="camera-search"
+                    class="search-input"
+                    placeholder="Введите название камеры..."
+                    autocomplete="off"
+                >
+
+                <div id="catalog-results" class="camera-list"></div>
+
+                <div id="camera-details"
+                     class="details-box hidden"></div>
+            </div>
+
+        </section>
+
+        <!-- ПРОГНОЗИРОВАНИЕ -->
+
+        <section class="page" id="prediction">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">MACHINE LEARNING MODEL</div>
+                    <h1>Прогнозирование цены</h1>
+                    <p>
+                        Укажите технические характеристики камеры,
+                        чтобы определить её предполагаемую ценовую категорию.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">INPUT PARAMETERS</span>
+                        <h3>Характеристики камеры</h3>
+                    </div>
+
+                    <span class="model-badge">11 ПРИЗНАКОВ</span>
+                </div>
+
+                <div id="prediction-form" class="form-grid"></div>
+
+                <div class="units-note">
+                    <strong>Единицы измерения</strong>
+                    <p>
+                        Вводите значения в единицах, указанных рядом
+                        с каждым полем. Не переводите характеристики
+                        в другие единицы: модель обучалась на исходных
+                        числовых значениях датасета.
+                    </p>
+                    <p>
+                        Нулевые значения сохраняются без изменений.
+                        Они могут обозначать отсутствие характеристики
+                        в исходной записи.
+                    </p>
+                </div>
+
+                <button class="primary-button predict-button"
+                        id="predict-button">
+                    Рассчитать прогноз →
+                </button>
+
+                <div id="prediction-result"
+                     class="result-box hidden"></div>
+
+            </div>
+
+        </section>
+
+        <!-- ИИ-ПОМОЩНИК -->
+
+        <section class="page" id="assistant">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">RETRIEVAL AUGMENTED GENERATION</div>
+                    <h1>ИИ-помощник</h1>
+                    <p>
+                        Интеллектуальный поиск информации о характеристиках
+                        фотоаппаратов.
+                    </p>
+                </div>
+            </div>
+
+            <div class="assistant-layout">
+                <div class="panel assistant-panel">
+                    <div class="assistant-toolbar">
+                        <div>
+                            <span class="eyebrow">KNOWLEDGE BASE · TF-IDF</span>
+                            <h3>Диалог с базой знаний</h3>
+                            <p>Задайте вопрос о характеристиках фотоаппаратов или принципах их работы.</p>
+                        </div>
+                        <button class="text-button" id="clear-assistant" type="button">Очистить диалог</button>
+                    </div>
+
+                    <div class="assistant-messages" id="assistant-messages" aria-live="polite">
+                        <div class="assistant-welcome">
+                            <div class="assistant-welcome-icon">✳</div>
+                            <strong>Здравствуйте! Я Camera AI Assistant.</strong>
+                            <p>Я ищу подтверждённую информацию в локальной базе знаний и показываю источник и оценку сходства.</p>
+                            <span>Попробуйте задать вопрос:</span>
+                            <div class="assistant-suggestions">
+                                <button type="button" class="assistant-suggestion" data-question="Что такое оптический зум?">Что такое оптический зум?</button>
+                                <button type="button" class="assistant-suggestion" data-question="Для чего нужен телефото зум?">Для чего нужен телефото зум?</button>
+                                <button type="button" class="assistant-suggestion" data-question="Какие камеры подходят для путешествий?">Какие камеры подходят для путешествий?</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="assistant-form" id="assistant-form">
+                        <label class="sr-only" for="assistant-input">Ваш вопрос</label>
+                        <textarea id="assistant-input" rows="2" maxlength="500"
+                                  placeholder="Напишите вопрос о фотоаппаратах..." required></textarea>
+                        <button class="primary-button assistant-send" id="assistant-send" type="submit">
+                            Отправить <span aria-hidden="true">→</span>
+                        </button>
+                    </form>
+                    <div class="assistant-footnote">Ответы формируются по найденным документам. Если подтверждённой информации недостаточно, помощник сообщит об этом.</div>
+                </div>
+
+                <aside class="assistant-info">
+                    <div class="panel assistant-info-card">
+                        <span class="eyebrow">HOW IT WORKS</span>
+                        <h3>Как работает поиск</h3>
+                        <div class="assistant-step"><b>01</b><div><strong>Запрос</strong><small>Вопрос преобразуется в набор текстовых признаков.</small></div></div>
+                        <div class="assistant-step"><b>02</b><div><strong>Сопоставление</strong><small>TF-IDF и косинусное сходство помогают найти близкие документы.</small></div></div>
+                        <div class="assistant-step"><b>03</b><div><strong>Проверка</strong><small>Ответ принимается, если сходство достигает заданного порога.</small></div></div>
+                    </div>
+                </aside>
+            </div>
+
+        </section>
+
+        <!-- О СИСТЕМЕ -->
+
+        <section class="page" id="about">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow">ABOUT CAMERA AI</div>
+                    <h1>О системе</h1>
+                    <p>
+                        Camera AI помогает изучать фотоаппараты и оценивать
+                        их предполагаемую ценовую категорию по техническим характеристикам.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-hero panel">
+                <div class="about-hero-mark">C</div>
+                <div>
+                    <span class="eyebrow">INTELLIGENT CAMERA ANALYSIS</span>
+                    <h2>Технические характеристики — основа прогноза</h2>
+                    <p>
+                        Система анализирует параметры камеры и относит её к одной
+                        из трёх групп: низкой, средней или высокой ценовой категории.
+                        Результат помогает сориентироваться, но не заменяет проверку
+                        реальной рыночной стоимости.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-facts">
+                <article class="about-fact panel">
+                    <span class="about-fact-number">1038</span>
+                    <strong>фотоаппаратов</strong>
+                    <p>В исходном наборе данных, на котором основана работа.</p>
+                </article>
+                <article class="about-fact panel">
+                    <span class="about-fact-number">11</span>
+                    <strong>характеристик</strong>
+                    <p>Используются моделью для анализа параметров камеры.</p>
+                </article>
+                <article class="about-fact panel">
+                    <span class="about-fact-number">3</span>
+                    <strong>ценовые категории</strong>
+                    <p>Низкая, средняя и высокая — вместо попытки угадать точную цену.</p>
+                </article>
+            </div>
+
+            <div class="about-grid">
+                <article class="panel about-card">
+                    <div class="about-card-icon">⌁</div>
+                    <span class="eyebrow">PRICE CATEGORY</span>
+                    <h3>Как работает прогноз</h3>
+                    <p>
+                        Вы указываете характеристики камеры: разрешение, параметры
+                        зума, фокусировки, память, вес и размеры. Модель машинного
+                        обучения обрабатывает эти данные и рассчитывает вероятности
+                        принадлежности к каждой ценовой категории.
+                    </p>
+                </article>
+
+                <article class="panel about-card">
+                    <div class="about-card-icon">✳</div>
+                    <span class="eyebrow">AI ASSISTANT</span>
+                    <h3>Помощник по фотоаппаратам</h3>
+                    <p>
+                        Дополнительный помощник ищет сведения в локальной базе знаний.
+                        Для сопоставления текстов используются TF-IDF и косинусное
+                        сходство. Если найденной информации недостаточно, система
+                        может отказаться от ответа.
+                    </p>
+                </article>
+            </div>
+
+            <div class="panel about-explainer">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">WHAT THE RESULT MEANS</span>
+                        <h3>Как понимать результат</h3>
+                    </div>
+                </div>
+
+                <div class="about-explainer-row">
+                    <span class="about-bullet">01</span>
+                    <div>
+                        <strong>Ценовая категория, а не точная цена</strong>
+                        <p>Прогноз показывает группу, к которой модель относит камеру. Он не является предложением о покупке или гарантией рыночной стоимости.</p>
+                    </div>
+                </div>
+
+                <div class="about-explainer-row">
+                    <span class="about-bullet">02</span>
+                    <div>
+                        <strong>Вероятности помогают оценить прогноз</strong>
+                        <p>В результате отображается распределение вероятностей по трём категориям. Чем выше вероятность выбранного класса, тем увереннее модель в своём решении.</p>
+                    </div>
+                </div>
+
+                <div class="about-explainer-row">
+                    <span class="about-bullet">03</span>
+                    <div>
+                        <strong>Качество зависит от исходных данных</strong>
+                        <p>Модель обучалась на ограниченном наборе характеристик и примеров. Необычные или неполные данные могут повлиять на результат.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-note">
+                <strong>Важно</strong>
+                <p>
+                    Camera AI — информационный инструмент для предварительной оценки.
+                    Для определения реальной стоимости учитывайте состояние камеры,
+                    комплектацию, актуальные предложения и другие факторы, которые
+                    могут отсутствовать в наборе данных.
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            CAMERA AI
+            <span>INTELLIGENT CAMERA ANALYSIS PLATFORM</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

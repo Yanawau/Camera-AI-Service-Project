@@ -1,0 +1,33 @@
+{
+  "project": "CAMERA AI — ЛР18",
+  "created_at": "2026-12-20T16:25:08",
+  "random_state": 42,
+  "features": [
+    "Release date",
+    "Max resolution",
+    "Low resolution",
+    "Effective pixels",
+    "Zoom wide (W)",
+    "Zoom tele (T)",
+    "Normal focus range",
+    "Macro focus range",
+    "Storage included",
+    "Weight (inc. batteries)",
+    "Dimensions"
+  ],
+  "target": "Price quantile class: 0=low, 1=middle, 2=high",
+  "selected_model": "RandomForest",
+  "random_forest_params": {
+    "model__n_estimators": 200,
+    "model__max_depth": 20,
+    "model__min_samples_leaf": 1
+  },
+  "test_accuracy": 0.6666666666666666,
+  "test_f1_macro": 0.6667263012260864,
+  "train_size": 618,
+  "validation_size": 207,
+  "test_size": 207,
+  "python": "3.14.7",
+  "pandas": "3.0.6",
+  "scikit_learn": "1.9.1"
+}
