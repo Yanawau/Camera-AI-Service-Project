@@ -33,10 +33,15 @@ warnings.filterwarnings("ignore")
 
 SEED = 42
 TARGET = "Price"
-OUT = Path("lab18_results")
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+
+OUT = Path(__file__).resolve().parent / "lab18_results"
 FIG = OUT / "figures"
 TAB = OUT / "tables"
 ART = OUT / "artifacts"
+
+MODEL_DIR = PROJECT_DIR / "models"
+MODEL_PATH = MODEL_DIR / "camera_model.pkl"
 FEATURES = [
     "Release date", "Max resolution", "Low resolution", "Effective pixels",
     "Zoom wide (W)", "Zoom tele (T)", "Normal focus range",
@@ -379,26 +384,10 @@ def main():
     tests = run_input_tests(final_model, X_train)
     print("\n10 ПРОВЕРОК:\n", tests.to_string(index=False))
 
-    joblib.dump(final_model, ART / "camera_classifier.pkl")
-    metadata = {
-        "project": "CAMERA AI — ЛР18",
-        "created_at": datetime.now().isoformat(timespec="seconds"),
-        "random_state": SEED,
-        "features": FEATURES,
-        "target": "Price quantile class: 0=low, 1=middle, 2=high",
-        "selected_model": selected_name,
-        "random_forest_params": best_params,
-        "test_accuracy": float(test_acc),
-        "test_f1_macro": float(test_f1),
-        "train_size": int(len(X_train)),
-        "validation_size": int(len(X_val)),
-        "test_size": int(len(X_test)),
-        "python": sys.version.split()[0],
-        "pandas": pd.__version__,
-        "scikit_learn": sklearn.__version__
-    }
-    with open(ART / "metadata.json", "w", encoding="utf-8") as file:
-        json.dump(metadata, file, ensure_ascii=False, indent=2)
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    joblib.dump(final_model, MODEL_PATH)
+    print("Модель сайта сохранена:", MODEL_PATH.resolve())
+
 
     summary = pd.DataFrame([{
         "Модель": selected_name,
@@ -411,7 +400,6 @@ def main():
     print("\nГОТОВО. Результаты сохранены в:", OUT.resolve())
     print("Графики:", FIG.resolve())
     print("Таблицы:", TAB.resolve())
-    print("Модель и metadata:", ART.resolve())
 
 
 if __name__ == "__main__":
